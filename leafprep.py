@@ -42,7 +42,7 @@ def leaf_mask(img):
     return m
 
 
-def cut_leaf(img, size, min_area=0.01)(img, size):
+def cut_leaf(img, size, min_area=0.01):
     """Return (RGBA square of the leaf, ok). ok=False means no clear leaf was found; the whole photo is used."""
     m = leaf_mask(img)
     area = float((m > 0.3).mean())
