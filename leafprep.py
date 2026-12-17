@@ -42,11 +42,11 @@ def leaf_mask(img):
     return m
 
 
-def cut_leaf(img, size):
+def cut_leaf(img, size, min_area=0.01)(img, size):
     """Return (RGBA square of the leaf, ok). ok=False means no clear leaf was found; the whole photo is used."""
     m = leaf_mask(img)
     area = float((m > 0.3).mean())
-    ok = 0.01 < area < 0.97
+    ok = min_area < area < 0.97
     if not ok:
         m = np.ones_like(m)
     ys, xs = np.where(m > 0.3)
