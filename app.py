@@ -89,7 +89,7 @@ found = True
 shown = img
 if use_clean:
     with st.spinner("Finding the leaf..."):
-        rgba, found = cut_leaf(img, 320)
+        rgba, found = cut_leaf(img, 320, min_area=0.05)
         shown = on_white(rgba)
 
 col1, col2 = st.columns(2)
